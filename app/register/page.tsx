@@ -13,7 +13,7 @@ export default function Register() {
     run(async () => {
       const upload = new FormData(); upload.append("image", avatar);
       const img = await (await fetch(`https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_KEY}`, { method: "POST", body: upload })).json();
-      if (!img.success) throw new Error("Avatar upload failed");
+      if (!img.success) throw new Error(img.error?.message || "Avatar upload failed");
       const { error } = await authClient.signUp.email({ ...data, image: img.data.display_url });
       if (error) throw new Error(error.message);
       location.href = "/dashboard";
