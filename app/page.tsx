@@ -13,7 +13,7 @@ export default function Home() {
     <section><h2 className="text-2xl font-bold mb-4">How it works</h2><div className="grid md:grid-cols-3 gap-4">
       {[["Register", "Share your blood group and location."], ["Respond", "Pick a pending request near you."], ["Donate", "Meet at the hospital and save a life."]].map(([t, d]) => <div key={t} className="card border border-base-300 p-6"><h3 className="font-bold text-lg">{t}</h3><p>{d}</p></div>)}
     </div></section>
-    <section className="max-w-lg mx-auto"><h2 className="text-2xl font-bold">Contact us</h2><p className="mb-3">Phone: +880 1XXX-XXXXXX</p>
+    <section className="max-w-lg mx-auto"><h2 className="text-2xl font-bold">Contact us</h2><p className="mb-3">Phone: +880 1700-000000</p>
       <form className="grid gap-3" onSubmit={(e) => { const form = e.currentTarget; const body = values(e); run(async () => { await api("/contact", "POST", body); form.reset(); toast.success("Message sent"); }); }}>
         <input name="name" required className="input w-full" placeholder="Name" /><input name="email" type="email" required className="input w-full" placeholder="Email" /><textarea name="message" required className="textarea w-full" placeholder="Message" /><button className="btn btn-primary">Send</button>
       </form>
