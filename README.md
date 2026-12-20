@@ -20,12 +20,15 @@ Admin credentials are provided in the assignment submission form.
 - Funding page with Stripe test payments and a funding table
 - AI chatbot for basic blood donation questions
 - Responsive sidebar dashboard
+- Scroll reveal animations with Framer Motion
+- Download donor search results as a PDF
+- Daily, weekly and monthly donation request chart on the admin and volunteer dashboard
 
 ## Technologies
-Next.js (App Router), TypeScript, Tailwind CSS, DaisyUI, BetterAuth (MongoDB adapter, JWT), MongoDB, Stripe, ImageBB
+Next.js (App Router), TypeScript, Tailwind CSS, DaisyUI, BetterAuth (MongoDB adapter, JWT), MongoDB, Stripe, ImageBB, Framer Motion, Recharts, jsPDF
 
 ## NPM packages
-next, react, react-dom, better-auth, mongodb, react-hot-toast, tailwindcss, @tailwindcss/postcss, daisyui, typescript
+next, react, react-dom, better-auth, mongodb, @vercel/functions, react-hot-toast, tailwindcss, @tailwindcss/postcss, daisyui, framer-motion, jspdf, jspdf-autotable, recharts, typescript
 
 District and upazila data comes from https://github.com/nuhil/bangladesh-geocode
 
@@ -36,11 +39,11 @@ District and upazila data comes from https://github.com/nuhil/bangladesh-geocode
 4. Open http://localhost:3000
 
 ## Environment variables
-| Name                  | Purpose                      |
-| --------------------- | ---------------------------- |
-| MONGODB_URI           | MongoDB connection string    |
-| DB_NAME               | Database name                |
-| BETTER_AUTH_SECRET    | Random secret for BetterAuth |
-| BETTER_AUTH_URL       | Public URL of this client    |
-| NEXT_PUBLIC_API_URL   | URL of the server API        |
-| NEXT_PUBLIC_IMGBB_KEY | ImageBB API key              |
+| Name | Purpose |
+|---|---|
+| MONGODB_URI | MongoDB connection string |
+| DB_NAME | Database name |
+| BETTER_AUTH_SECRET | Random secret for BetterAuth |
+| BETTER_AUTH_URL | Public URL of this client |
+| NEXT_PUBLIC_API_URL | URL of the server API |
+| NEXT_PUBLIC_IMGBB_KEY | ImageBB API key |
