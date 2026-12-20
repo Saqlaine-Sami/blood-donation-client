@@ -11,10 +11,16 @@ export default function Register() {
     const { avatar, confirm_password, ...data } = Object.fromEntries(form) as any;
     if (data.password !== confirm_password) return toast.error("Passwords do not match");
     run(async () => {
-      const upload = new FormData(); upload.append("image", avatar);
-      const img = await (await fetch(`https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_KEY}`, { method: "POST", body: upload })).json();
-      if (!img.success) throw new Error(img.error?.message || "Avatar upload failed");
-      const { error } = await authClient.signUp.email({ ...data, image: img.data.display_url });
+      let image = `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name)}&background=0f766e&color=fff&size=200`;
+      try {
+        const upload = new FormData(); upload.append("image", avatar);
+        const img = await (await fetch(`https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_KEY}`, { method: "POST", body: upload })).json();
+        if (img.success) image = img.data.display_url;
+        else toast("Avatar service is busy, a default avatar was used");
+      } catch {
+        toast("Avatar service is busy, a default avatar was used");
+      }
+      const { error } = await authClient.signUp.email({ ...data, image });
       if (error) throw new Error(error.message);
       location.href = "/dashboard";
     });
