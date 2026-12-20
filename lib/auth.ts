@@ -2,8 +2,14 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
+import { attachDatabasePool } from "@vercel/functions";
 
-const client = new MongoClient(process.env.MONGODB_URI!);
+const globalForMongo = globalThis as unknown as { mongoClient?: MongoClient };
+let client = globalForMongo.mongoClient;
+if (!client) {
+  client = globalForMongo.mongoClient = new MongoClient(process.env.MONGODB_URI!);
+  attachDatabasePool(client);
+}
 const field = { type: "string" as const, required: true };
 
 export const auth = betterAuth({
